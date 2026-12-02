@@ -81,8 +81,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
 .names em{font:400 .6em/1.2 "Allura",cursive}
 .hdate{font:500 19px/1.25 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);margin-top:6px}
 .hline{font:400 19px/1.4 var(--script);color:var(--soft);margin-top:14px;text-wrap:balance}
-.sprig{width:34px;height:52px;margin:20px auto 0;display:block;color:var(--gold)}
-.sdown{margin-top:24px}
+.sdown{margin-top:10px}
+.sbtn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:22px auto 0;border-radius:50%;border:1px solid var(--gold);background:rgba(248,244,237,.7);color:var(--gold-text);cursor:pointer;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
 
 /* countdown + date */
 .count{display:flex;justify-content:center;gap:22px;margin-top:16px}
@@ -131,7 +132,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
 
 /* footer */
 .end{padding-block:54px 48px;text-align:center;background:var(--card)}
-.end .mono{margin-top:14px}
+.end .mono{margin:14px auto 6px;width:150px;height:84px}
+.end .mono span{font-size:72px;color:var(--gold-text);opacity:1}
+.end .mono span:first-child{left:14px}
+.end .mono span:last-child{right:14px;top:8px}
 .end .note{font:italic 400 18px/1.5 var(--body);color:var(--soft);max-width:300px;margin:22px auto 0;text-wrap:balance}
 .rv{transition:opacity 1s ease,transform 1s ease}
 .rv.pre{opacity:.001;transform:translateY(16px)}
@@ -169,7 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,#c
   <div class="dia in"><i></i><b></b><i></i></div>
   <div class="cap in" data-t="eventName" style="color:var(--gold-text)"></div>
   <div class="cap in" data-t="venueShort"></div>
-  <svg class="sprig in" viewBox="0 0 34 52" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 51V17a16 16 0 0 1 32 0v34z"/><path d="M17 44V13M17 36c-3-1-6-3-7-6 3 0 6 2 7 4m0-2c3-1 6-3 7-6-3 0-6 2-7 4m0-6c-3-1-5-3-6-6 3 0 5 2 6 4m0-2c3-1 5-3 6-6-3 0-5 2-6 4"/></svg>
+  <button class="sbtn in" id="scrollBtn" type="button" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="cap sdown in">Scroll down</div>
 </section>
 
@@ -278,6 +282,8 @@ const first=new Date(Date.UTC(y,mo,1)).getUTCDay(),len=new Date(Date.UTC(y,mo+1,
 for(let i=0;i<first;i++)h+='<div></div>';
 for(let i=1;i<=len;i++)h+='<div class="d'+(i===day?' on':'')+'">'+i+'</div>';
 $('#grid').innerHTML=h;
+
+$('#scrollBtn').addEventListener('click',()=>$('#countSec').scrollIntoView({behavior:'smooth'}));
 
 /* cover & audio: tap plays the intro, then fades into the hero; reel.mp3 plays after opening */
 const cover=$('#cover'),op=$('#opener'),hero=$('#hero'),bgm=$('#bgm'),musicToggle=$('#musicToggle');
