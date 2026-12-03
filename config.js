@@ -4,7 +4,7 @@ window.INVITE = {
   bride: "Fathima Nihala",
   groomFull: "Jabir",
   brideFull: "Fathima Nihala",
-  monogram: "JF",
+  monogram: "JN",
 
   /* Event date. No event time has been announced, so the countdown runs to the start of the day (IST)
      and the calendar link is an all-day event. Format: "YYYY-MM-DDT00:00:00+05:30". */
